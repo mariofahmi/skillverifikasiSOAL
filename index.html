@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi Soal UAS ISO 21001:2025 — Live Editor & Katalog 62 MK OBE 2026</title>
+  <meta name="description" content="Generator Web Interaktif & Katalog 62 Formulir Verifikasi Soal UAS ISO 21001:2025 Kurikulum OBE 2026 Program Studi PPKn FKIP UNIROW Tuban.">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gen-toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px;
+      padding: 14px 18px; margin-bottom: 18px;
+    }
+    .gen-select-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1; min-width: 260px; }
+    .gen-select-wrap label { font-size: 0.84rem; font-weight: 700; color: #93c5fd; white-space: nowrap; }
+    .gen-select-wrap select {
+      flex: 1; min-width: 240px; padding: 9px 12px; border-radius: 9px;
+      border: 1px solid var(--border-color); background: var(--bg-surface, #0b1120);
+      color: var(--text-primary); font-size: 0.9rem; font-weight: 600;
+    }
+    .gen-toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-mini {
+      padding: 8px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid var(--border-color); background: rgba(148, 163, 184, 0.1);
+      color: var(--text-primary); cursor: pointer;
+    }
+    .btn-mini:hover { border-color: #76AEE0; background: rgba(37, 83, 140, 0.3); }
+
+    .gen-workbench {
+      display: grid; grid-template-columns: minmax(340px, 1fr) minmax(380px, 1.15fr);
+      gap: 20px; align-items: start; margin-bottom: 56px;
+    }
+    @media (max-width: 1080px) { .gen-workbench { grid-template-columns: 1fr; } }
+    .editor-panel, .preview-panel {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px;
+    }
+    .editor-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .etab {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: transparent; color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .etab.active { background: #25538C; border-color: #76AEE0; color: #ffffff; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-surface, #0b1120); color: var(--text-primary); font-size: 0.85rem; font-family: inherit;
+    }
+    .field textarea { min-height: 62px; resize: vertical; }
+
+    .chk-editor-list, .map-editor-list {
+      display: flex; flex-direction: column; gap: 8px; max-height: 580px; overflow-y: auto; padding-right: 4px;
+    }
+    .chk-sec-hdr {
+      font-size: 0.8rem; font-weight: 800; color: #93c5fd; background: rgba(37, 83, 140, 0.2);
+      padding: 6px 10px; border-radius: 6px; margin-top: 6px;
+    }
+    .chk-row-edit {
+      background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-color);
+      border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .chk-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .chk-row-top strong { font-size: 0.78rem; color: #e2e8f0; }
+    .chk-row-top select {
+      padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: #0b1120; color: #34d399; font-size: 0.78rem; font-weight: 700;
+    }
+    .chk-row-edit input {
+      width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: #0b1120; color: var(--text-primary); font-size: 0.78rem;
+    }
+    .map-card-edit {
+      background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-color);
+      border-radius: 8px; padding: 10px; display: grid; grid-template-columns: 70px 1fr 90px 80px; gap: 8px;
+    }
+    .map-card-edit input {
+      padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: #0b1120; color: var(--text-primary); font-size: 0.78rem; width: 100%;
+    }
+    .map-card-edit .full-row { grid-column: 1 / -1; }
+    .weight-badge {
+      padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; margin-bottom: 8px;
+      display: inline-block;
+    }
+    .weight-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .weight-warn { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .export-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border-color);
+    }
+    .btn-exp {
+      padding: 8px 13px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-exp-docx { background: #25538C; color: #ffffff; }
+    .btn-exp-docx:hover { background: #1d4ed8; }
+    .btn-exp-sec { background: rgba(118, 174, 224, 0.12); color: #93c5fd; border-color: rgba(118, 174, 224, 0.35); }
+    .btn-exp-sec:hover { background: rgba(118, 174, 224, 0.24); }
+
+    /* ── A4 DOCUMENT PREVIEW ────────────────────────────── */
+    .a4-preview-wrap {
+      max-height: 700px; overflow-y: auto; border-radius: 10px; background: #cbd5e1; padding: 14px;
+    }
+    .a4-paper {
+      background: #ffffff; color: #1e293b; font-family: 'Cambria', Georgia, serif;
+      padding: 26px 28px; border-radius: 6px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      font-size: 0.82rem; line-height: 1.48;
+    }
+    .a4-kop {
+      display: flex; align-items: center; gap: 14px; border-bottom: 3px double #122B52;
+      padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .a4-kop img { width: 52px; height: auto; }
+    .a4-kop-text { flex: 1; text-align: center; }
+    .a4-kop-text .inst { font-size: 0.92rem; font-weight: 800; color: #122B52; letter-spacing: 0.02em; }
+    .a4-kop-text .fak { font-size: 0.82rem; font-weight: 700; color: #25538C; }
+    .a4-kop-text .sub { font-size: 0.72rem; color: #475569; }
+    .a4-doc-title {
+      text-align: center; font-size: 1.08rem; font-weight: 800; color: #122B52;
+      margin: 8px 0 12px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .a4-sec-title {
+      font-size: 0.88rem; font-weight: 800; color: #122B52; margin: 14px 0 6px;
+      border-bottom: 1.5px solid #25538C; padding-bottom: 3px;
+    }
+    .a4-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 0.76rem; }
+    .a4-table th, .a4-table td { border: 1px solid #94a3b8; padding: 5px 7px; text-align: left; vertical-align: top; }
+    .a4-table th { background: #122B52; color: #ffffff; font-weight: 700; }
+    .a4-table tr.sec-row td { background: #dbeafe; color: #122B52; font-weight: 800; }
+    .a4-table td.center, .a4-table th.center { text-align: center; }
+    .a4-sig-img { height: 40px; width: auto; display: block; margin: 2px auto; }
+    .a4-decision-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #25538C;
+      padding: 8px 12px; border-radius: 4px; margin: 8px 0 10px; font-size: 0.8rem;
+    }
+
+    /* ── CATALOG ────────────────────────────────────────── */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 24px 0 18px; }
+    .sem-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sem-tab {
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary);
+      padding: 7px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .sem-tab:hover, .sem-tab.active { background: #25538C; border-color: #76AEE0; color: #ffffff; }
+    .search-box { flex: 1; min-width: 240px; max-width: 360px; }
+    .search-box input {
+      width: 100%; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border-color);
+      background: var(--bg-card); color: var(--text-primary); font-size: 0.88rem;
+    }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; margin-bottom: 56px; }
+    .modul-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .modul-card:hover { border-color: #76AEE0; }
+    .modul-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-sem { background: rgba(37, 83, 140, 0.28); color: #93c5fd; border: 1px solid rgba(118, 174, 224, 0.35); padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .modul-title { font-size: 1.02rem; font-weight: 700; color: var(--text-primary); margin: 4px 0; }
+    .modul-dosen { font-size: 0.82rem; color: var(--text-secondary); }
+    .modul-actions { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-color); }
+    .btn-sm { flex: 1; text-align: center; padding: 8px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-edit { background: rgba(16, 185, 129, 0.14); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+    .btn-download { background: #25538C; color: #ffffff; }
+
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; background: #122B52; color: #ffffff;
+      border: 1px solid #76AEE0; padding: 12px 18px; border-radius: 10px; font-size: 0.86rem;
+      font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 1000;
+    }
+    #toast.show { opacity: 1; }
+
+    /* Print A4 Portrait — Clean Multi-Page (Zero Blank Page) */
+    @media print {
+      @page { size: A4 portrait; margin: 1.2cm 1.4cm; }
+      html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; }
+      .navbar, .hero, .section-head, .gen-toolbar, .editor-panel, .export-bar, #katalog, footer, #toast { display: none !important; }
+      main.container, #generator, .gen-workbench, .preview-panel, .a4-preview-wrap {
+        display: block !important; width: 100% !important; max-width: 100% !important;
+        max-height: none !important; height: auto !important; overflow: visible !important;
+        padding: 0 !important; margin: 0 !important; border: none !important; background: #ffffff !important;
+      }
+      #a4Paper { box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+      .a4-table th, .a4-table tr.sec-row td, .a4-decision-box {
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+      }
+      .a4-table tr { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo_mfs.png" alt="Logo MFS" class="brand-logo" onerror="this.style.display='none'">
+        <span>VerifikasiUAS</span>
+        <span class="brand-badge">ISO 21001:2025</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="https://mariofahmi.github.io/mariofahmi-edu-skill-forge/">← Portal Edu Skill Forge</a></li>
+        <li><a href="#generator">Live Editor Verifikasi</a></li>
+        <li><a href="#katalog">Katalog 62 Mata Kuliah</a></li>
+        <li><a href="readme.html">Dokumentasi</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon" aria-label="Toggle Theme" type="button" onclick="toggleTheme()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="hero-badge">Penjaminan Mutu ISO 21001:2025 • Kurikulum OBE 2026 UNIROW Tuban</div>
+    <h1>Live Editor &amp; Katalog <span>Verifikasi Soal UAS</span></h1>
+    <p class="hero-subtitle">
+      Pilih salah satu dari <strong>62 Formulir Verifikasi Soal UAS</strong> (Semester 1–8), edit langsung <strong>Identitas, Checklist 19 Indikator ISO 21001:2025 (A1–E3), Pemetaan Soal vs CPMK (100%), dan Keputusan Verifikasi</strong>, lalu cetak PDF A4 atau unduh Word (`.docx`) secara instan.
+    </p>
+    <div class="hero-actions">
+      <a href="#generator" class="btn-primary">✏️ Buka Live Editor Verifikasi</a>
+      <a href="#katalog" class="btn-secondary">📋 Katalog 62 Mata Kuliah</a>
+      <a href="https://mariofahmi.github.io/modulajarppkn2026/" class="btn-secondary">📚 Portal Modul Ajar</a>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statCount">62</div>
+        <div class="stat-label">Formulir Verifikasi Siap Edit</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">19</div>
+        <div class="stat-label">Indikator Checklist ISO (A1–E3)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Validasi Bobot CPMK Otomatis</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">TTD</div>
+        <div class="stat-label">Pengesahan Kaprodi &amp; GJM Resmi</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="generator">
+      <div class="section-head">
+        <h2>✏️ Live Generator &amp; Editor Formulir Verifikasi Soal UAS</h2>
+        <p>Seluruh 6 bagian formulir tampil lengkap secara real-time di pratinjau A4 dan langsung siap cetak PDF atau diunduh ke Word (.docx).</p>
+      </div>
+
+      <div class="gen-toolbar">
+        <div class="gen-select-wrap">
+          <label for="moduleSelector">📋 Pilih Mata Kuliah:</label>
+          <select id="moduleSelector" onchange="selectById(this.value)">
+            <option value="">Memuat 62 formulir...</option>
+          </select>
+        </div>
+        <div class="gen-toolbar-btns">
+          <button type="button" class="btn-mini" onclick="resetCurrent()">🔄 Reset ke Asli</button>
+        </div>
+      </div>
+
+      <div class="gen-workbench">
+        <!-- LEFT: 3-TAB EDITOR -->
+        <div class="editor-panel">
+          <div class="editor-tabs">
+            <button type="button" class="etab active" id="tb1" onclick="switchTab(1)">1. Info MK &amp; Keputusan</button>
+            <button type="button" class="etab" id="tb2" onclick="switchTab(2)">2. Checklist 19 Indikator</button>
+            <button type="button" class="etab" id="tb3" onclick="switchTab(3)">3. Pemetaan CPMK</button>
+          </div>
+
+          <div id="tab1">
+            <div class="form-grid">
+              <div class="field full"><label>Nama Mata Kuliah</label><input id="fMK" type="text" oninput="syncPreview()"></div>
+              <div class="field"><label>Kode / Bobot (SKS)</label><input id="fKodeSks" type="text" oninput="syncPreview()"></div>
+              <div class="field"><label>Semester / Tahun Akademik</label><input id="fSemTa" type="text" oninput="syncPreview()"></div>
+              <div class="field full"><label>Program Studi</label><input id="fProdi" type="text" oninput="syncPreview()"></div>
+              <div class="field full"><label>Dosen Pengampu / Penyusun Soal</label><input id="fDosen" type="text" oninput="syncPreview()"></div>
+              <div class="field"><label>Kelas &amp; Jumlah Peserta</label><input id="fKelas" type="text" oninput="syncPreview()"></div>
+              <div class="field"><label>Jumlah Soal / Durasi</label><input id="fDurasi" type="text" oninput="syncPreview()"></div>
+              <div class="field full"><label>Bentuk UAS</label><input id="fBentuk" type="text" oninput="syncPreview()"></div>
+              <div class="field"><label>Tanggal Pelaksanaan UAS</label><input id="fTglUas" type="text" oninput="syncPreview()"></div>
+              <div class="field"><label>Verifikator / GJM</label><input id="fVerif" type="text" oninput="syncPreview()"></div>
+              <div class="field"><label>Tanggal Verifikasi</label><input id="fTglVerif" type="text" oninput="syncPreview()"></div>
+              <div class="field"><label>Nomor Dokumen Verifikasi</label><input id="fNoDok" type="text" oninput="syncPreview()"></div>
+              <div class="field">
+                <label>Keputusan Verifikasi</label>
+                <select id="fKeputusan" onchange="syncPreview()">
+                  <option value="Disetujui">Disetujui</option>
+                  <option value="Disetujui dengan revisi">Disetujui dengan revisi</option>
+                  <option value="Ditolak, soal disusun ulang">Ditolak, soal disusun ulang</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Status Verifikasi Ulang</label>
+                <select id="fVerifUlang" onchange="syncPreview()">
+                  <option value="Memenuhi">Memenuhi</option>
+                  <option value="Belum memenuhi">Belum memenuhi</option>
+                </select>
+              </div>
+              <div class="field full"><label>Temuan (Kondisi vs Persyaratan)</label><textarea id="fTemuan" oninput="syncPreview()"></textarea></div>
+              <div class="field full"><label>Tindakan Perbaikan</label><textarea id="fTindakan" oninput="syncPreview()"></textarea></div>
+            </div>
+          </div>
+
+          <div id="tab2" style="display:none;">
+            <div class="chk-editor-list" id="chkEditorList"></div>
+          </div>
+
+          <div id="tab3" style="display:none;">
+            <div id="weightSummary" class="weight-badge weight-ok">Total Bobot: 100% (Valid)</div>
+            <div class="map-editor-list" id="mapEditorList"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: EXPORT & LIVE A4 DOCUMENT -->
+        <div class="preview-panel">
+          <div class="export-bar">
+            <button type="button" id="btnExportDocx" class="btn-exp btn-exp-docx" onclick="exportEditedDocx()">
+              📄 Unduh Word (.docx) Hasil Edit
+            </button>
+            <button type="button" class="btn-exp btn-exp-sec" onclick="window.print()">
+              🖨️ Cetak / Simpan PDF A4
+            </button>
+            <button type="button" class="btn-exp btn-exp-sec" onclick="copyMarkdown()">
+              📋 Salin Markdown
+            </button>
+          </div>
+
+          <div class="a4-preview-wrap">
+            <div class="a4-paper" id="a4Paper">
+              <div class="a4-kop">
+                <img src="assets/logo_mfs.png" alt="Logo MFS" onerror="this.style.display='none'">
+                <div class="a4-kop-text">
+                  <div class="inst">UNIVERSITAS PGRI RONGGOLAWE (UNIROW) TUBAN</div>
+                  <div class="fak">FAKULTAS KEGURUAN DAN ILMU PENDIDIKAN — PRODI S1 PPKn</div>
+                  <div class="sub">Sistem Penjaminan Mutu Internal (SPMI) • Standar ISO 21001:2025 &amp; Kurikulum OBE 2026</div>
+                </div>
+              </div>
+
+              <div class="a4-doc-title">Formulir Verifikasi Soal UAS</div>
+
+              <div class="a4-sec-title">1. Informasi Mata Kuliah dan Naskah Soal</div>
+              <table class="a4-table" id="pvTableInfo"></table>
+
+              <div class="a4-sec-title">2. Tujuan dan Acuan Verifikasi</div>
+              <p style="margin:0 0 6px;text-align:justify;">
+                Verifikasi memastikan soal UAS valid terhadap CPMK dalam RPS, layak secara mutu, dan terdokumentasi sebagai bukti pemantauan mutu penilaian pembelajaran berdasarkan:
+                <strong>ISO 21001:2025</strong> (klausul 7.5, 8.3, 8.5), <strong>RPS Kurikulum OBE 2026</strong>, <strong>Permendikbudristek No. 53 Tahun 2023</strong>, serta Pedoman/SOP Pelaksanaan Ujian Institusi.
+              </p>
+
+              <div class="a4-sec-title">3. Checklist Verifikasi (19 Indikator ISO 21001:2025)</div>
+              <table class="a4-table" id="pvTableChecklist"></table>
+
+              <div class="a4-sec-title">4. Pemetaan Soal terhadap CPMK</div>
+              <table class="a4-table" id="pvTableMapping"></table>
+
+              <div class="a4-sec-title">5. Hasil Verifikasi dan Tindak Lanjut</div>
+              <div class="a4-decision-box" id="pvDecisionBox"></div>
+              <table class="a4-table" id="pvTableTindak"></table>
+
+              <div class="a4-sec-title">6. Pengesahan</div>
+              <table class="a4-table" id="pvTablePengesahan"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="katalog">
+      <div class="section-head">
+        <h2>📋 Katalog 62 Formulir Verifikasi Soal UAS (Semester 1–8)</h2>
+        <p>Klik <strong>Edit di Web</strong> untuk memuat formulir ke Live Editor di atas, atau unduh langsung berkas Word (.docx).</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="sem-tabs" id="semTabs">
+          <button class="sem-tab active" data-sem="all">Semua (62)</button>
+          <button class="sem-tab" data-sem="1">Smt 1</button>
+          <button class="sem-tab" data-sem="2">Smt 2</button>
+          <button class="sem-tab" data-sem="3">Smt 3</button>
+          <button class="sem-tab" data-sem="4">Smt 4</button>
+          <button class="sem-tab" data-sem="5">Smt 5</button>
+          <button class="sem-tab" data-sem="6">Smt 6</button>
+          <button class="sem-tab" data-sem="7">Smt 7</button>
+          <button class="sem-tab" data-sem="8">Smt 8</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Cari mata kuliah, kode, atau dosen...">
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="catalog-grid">
+        <p style="color:var(--text-muted);">Memuat 62 formulir verifikasi...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p style="margin-bottom: 8px;">
+      <strong>Formulir Verifikasi Soal UAS ISO 21001:2025</strong> — Kurikulum OBE 2026 Program Studi S1 PPKn FKIP UNIROW Tuban
+    </p>
+    <p>
+      <a href="readme.html" style="font-weight: 600; text-decoration: underline;">Dokumentasi</a> •
+      <a href="https://mariofahmi.github.io/mariofahmi-edu-skill-forge/">Portal Edu Skill Forge</a>
+    </p>
+    <p style="margin-top: 12px; font-weight: 600; color: var(--text-primary, #f8fafc);">
+      Karya: Mario Fahmi Syahrial
+    </p>
+  </footer>
+
+  <div id="toast">Berhasil!</div>
+
+  <script>
+    let allItems = [];
+    let currentItem = null;
+    let editChecklist = [];
+    let editMapping = [];
+    let activeSem = 'all';
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function xmlEsc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('data/catalog.json');
+        allItems = await res.json();
+        document.getElementById('statCount').textContent = allItems.length;
+        const sel = document.getElementById('moduleSelector');
+        sel.innerHTML = allItems.map(m => `<option value="${m.id}">[Smt ${m.sem}] ${m.name} (${m.kode_sks})</option>`).join('');
+        renderCatalog();
+        if (allItems.length) {
+          const def = allItems.find(x => x.name.toLowerCase() === 'pancasila') || allItems[0];
+          sel.value = def.id;
+          loadIntoEditor(def);
+        }
+      } catch (e) {
+        document.getElementById('catalogGrid').innerHTML = '<p style="color:#f87171;">Gagal memuat data/catalog.json.</p>';
+      }
+    }
+
+    function selectById(id) {
+      const item = allItems.find(x => x.id === id);
+      if (item) loadIntoEditor(item);
+    }
+
+    function loadIntoEditor(item) {
+      currentItem = JSON.parse(JSON.stringify(item));
+      editChecklist = JSON.parse(JSON.stringify(item.checklist || []));
+      editMapping = JSON.parse(JSON.stringify(item.mapping || []));
+
+      document.getElementById('fMK').value = item.name || '';
+      document.getElementById('fKodeSks').value = item.kode_sks || '';
+      document.getElementById('fSemTa').value = item.sem_ta || '';
+      document.getElementById('fProdi').value = item.prodi || '';
+      document.getElementById('fDosen').value = item.dosen || '';
+      document.getElementById('fKelas').value = item.kelas || '';
+      document.getElementById('fDurasi').value = item.jumlah_durasi || '';
+      document.getElementById('fBentuk').value = item.bentuk_uas || '';
+      document.getElementById('fTglUas').value = item.tgl_uas || '';
+      document.getElementById('fVerif').value = item.verifikator || '';
+      document.getElementById('fTglVerif').value = item.tgl_verifikasi || '';
+      document.getElementById('fNoDok').value = item.no_dokumen || '';
+      document.getElementById('fKeputusan').value = item.keputusan || 'Disetujui';
+      document.getElementById('fVerifUlang').value = item.verif_ulang || 'Memenuhi';
+      const tl = (item.tindak_lanjut && item.tindak_lanjut[0]) || {};
+      document.getElementById('fTemuan').value = tl.temuan || '';
+      document.getElementById('fTindakan').value = tl.tindakan || '';
+
+      renderChecklistEditor();
+      renderMappingEditor();
+      syncPreview();
+    }
+
+    function resetCurrent() {
+      const id = document.getElementById('moduleSelector').value;
+      if (id) {
+        selectById(id);
+        showToast('Formulir dikembalikan ke data asli!');
+      }
+    }
+
+    function switchTab(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('tab' + i).style.display = i === n ? 'block' : 'none';
+        document.getElementById('tb' + i).classList.toggle('active', i === n);
+      });
+    }
+
+    function renderChecklistEditor() {
+      const box = document.getElementById('chkEditorList');
+      box.innerHTML = editChecklist.map((row, idx) => {
+        if (row.type === 'section') {
+          return `<div class="chk-sec-hdr">${esc(row.title)}</div>`;
+        }
+        return `
+          <div class="chk-row-edit">
+            <div class="chk-row-top">
+              <strong>${esc(row.no)}. ${esc(row.kriteria)}</strong>
+              <select onchange="editChecklist[${idx}].status=this.value; syncPreview();">
+                <option value="Ya" ${row.status === 'Ya' ? 'selected' : ''}>Ya (✓)</option>
+                <option value="Tidak" ${row.status === 'Tidak' ? 'selected' : ''}>Tidak</option>
+                <option value="N/A" ${row.status === 'N/A' ? 'selected' : ''}>N/A</option>
+              </select>
+            </div>
+            <input type="text" value="${esc(row.catatan)}" placeholder="Catatan verifikator..." oninput="editChecklist[${idx}].catatan=this.value; syncPreview();">
+          </div>`;
+      }).join('');
+    }
+
+    function renderMappingEditor() {
+      const box = document.getElementById('mapEditorList');
+      box.innerHTML = editMapping.map((m, idx) => `
+        <div class="map-card-edit">
+          <input type="text" value="${esc(m.no)}" placeholder="No" oninput="editMapping[${idx}].no=this.value; syncPreview();">
+          <input type="text" value="${esc(m.cpmk)}" placeholder="CPMK" oninput="editMapping[${idx}].cpmk=this.value; syncPreview();">
+          <input type="text" value="${esc(m.level)}" placeholder="Level" oninput="editMapping[${idx}].level=this.value; syncPreview();">
+          <input type="number" value="${parseFloat(m.bobot) || 0}" placeholder="Bobot" oninput="editMapping[${idx}].bobot=this.value; syncPreview();">
+          <input type="text" class="full-row" value="${esc(m.catatan)}" placeholder="Catatan pemetaan soal..." oninput="editMapping[${idx}].catatan=this.value; syncPreview();">
+        </div>`).join('');
+    }
+
+    function syncPreview() {
+      const v = {
+        mk: document.getElementById('fMK').value.trim(),
+        kodeSks: document.getElementById('fKodeSks').value.trim(),
+        prodi: document.getElementById('fProdi').value.trim(),
+        semTa: document.getElementById('fSemTa').value.trim(),
+        dosen: document.getElementById('fDosen').value.trim(),
+        kelas: document.getElementById('fKelas').value.trim(),
+        bentuk: document.getElementById('fBentuk').value.trim(),
+        durasi: document.getElementById('fDurasi').value.trim(),
+        tglUas: document.getElementById('fTglUas').value.trim(),
+        verif: document.getElementById('fVerif').value.trim(),
+        tglVerif: document.getElementById('fTglVerif').value.trim(),
+        noDok: document.getElementById('fNoDok').value.trim(),
+        keputusan: document.getElementById('fKeputusan').value,
+        verifUlang: document.getElementById('fVerifUlang').value,
+        temuan: document.getElementById('fTemuan').value.trim(),
+        tindakan: document.getElementById('fTindakan').value.trim()
+      };
+
+      // Table 1: Info
+      const infoRows = [
+        ['Nama mata kuliah', v.mk],
+        ['Kode / bobot (SKS)', v.kodeSks],
+        ['Program studi', v.prodi],
+        ['Semester / tahun akademik', v.semTa],
+        ['Dosen pengampu / penyusun soal', v.dosen],
+        ['Kelas dan jumlah peserta', v.kelas],
+        ['Bentuk UAS (tulis, daring, praktik, proyek)', v.bentuk],
+        ['Jumlah soal / durasi', v.durasi],
+        ['Tanggal pelaksanaan UAS', v.tglUas],
+        ['Verifikator', v.verif],
+        ['Tanggal verifikasi', v.tglVerif],
+        ['Nomor dokumen verifikasi', v.noDok]
+      ];
+      document.getElementById('pvTableInfo').innerHTML =
+        '<tr><th style="width:38%;">Item</th><th>Keterangan</th></tr>' +
+        infoRows.map(([k, val]) => `<tr><td><strong>${esc(k)}</strong></td><td>${esc(val)}</td></tr>`).join('');
+
+      // Table 2: Checklist 19 indikator
+      document.getElementById('pvTableChecklist').innerHTML =
+        '<tr><th class="center" style="width:36px;">No</th><th>Kriteria Verifikasi</th><th class="center" style="width:32px;">Ya</th><th class="center" style="width:42px;">Tidak</th><th class="center" style="width:36px;">N/A</th><th style="width:30%;">Catatan Verifikator</th></tr>' +
+        editChecklist.map(r => {
+          if (r.type === 'section') return `<tr class="sec-row"><td colspan="6">${esc(r.title)}</td></tr>`;
+          return `<tr>
+            <td class="center"><strong>${esc(r.no)}</strong></td>
+            <td>${esc(r.kriteria)}</td>
+            <td class="center">${r.status === 'Ya' ? '✓' : ''}</td>
+            <td class="center">${r.status === 'Tidak' ? '✓' : ''}</td>
+            <td class="center">${r.status === 'N/A' ? '✓' : ''}</td>
+            <td>${esc(r.catatan)}</td>
+          </tr>`;
+        }).join('');
+
+      // Table 3: Pemetaan Soal CPMK
+      const totalBobot = editMapping.reduce((acc, m) => acc + (parseFloat(m.bobot) || 0), 0);
+      const wb = document.getElementById('weightSummary');
+      wb.textContent = totalBobot === 100
+        ? `✅ Total Bobot: ${totalBobot}% (Valid 100%)`
+        : `⚠️ Total Bobot: ${totalBobot}% (Harus tepat 100%)`;
+      wb.className = 'weight-badge ' + (totalBobot === 100 ? 'weight-ok' : 'weight-warn');
+
+      document.getElementById('pvTableMapping').innerHTML =
+        '<tr><th class="center" style="width:48px;">No Soal</th><th>CPMK</th><th class="center" style="width:72px;">Level</th><th class="center" style="width:52px;">Bobot</th><th class="center" style="width:58px;">Sesuai?</th><th>Catatan</th></tr>' +
+        editMapping.map(m => `<tr>
+          <td class="center">${esc(m.no)}</td>
+          <td>${esc(m.cpmk)}</td>
+          <td class="center">${esc(m.level)}</td>
+          <td class="center">${esc(m.bobot)}</td>
+          <td class="center">${esc(m.sesuai || 'Ya (✓)')}</td>
+          <td>${esc(m.catatan)}</td>
+        </tr>`).join('') +
+        `<tr class="sec-row"><td class="center">Total</td><td>Cakupan Evaluasi UAS</td><td class="center">C3–C6</td><td class="center">${totalBobot}</td><td class="center">${totalBobot === 100 ? 'Ya (✓)' : 'Cek'}</td><td>Total bobot evaluasi UAS</td></tr>`;
+
+      // Section 5: Keputusan & Tindak Lanjut
+      const k1 = v.keputusan === 'Disetujui' ? '☑' : '☐';
+      const k2 = v.keputusan === 'Disetujui dengan revisi' ? '☑' : '☐';
+      const k3 = v.keputusan.startsWith('Ditolak') ? '☑' : '☐';
+      const u1 = v.verifUlang === 'Memenuhi' ? '☑' : '☐';
+      const u2 = v.verifUlang === 'Belum memenuhi' ? '☑' : '☐';
+      document.getElementById('pvDecisionBox').innerHTML =
+        `<div><strong>Keputusan:</strong> &nbsp; ${k1} Disetujui &nbsp;&nbsp; ${k2} Disetujui dengan revisi &nbsp;&nbsp; ${k3} Ditolak, soal disusun ulang</div>
+         <div style="margin-top:4px;"><strong>Verifikasi ulang:</strong> &nbsp; ${u1} Memenuhi &nbsp;&nbsp; ${u2} Belum memenuhi &nbsp;&nbsp;&nbsp; <strong>Tanggal:</strong> ${esc(v.tglVerif)}</div>`;
+
+      document.getElementById('pvTableTindak').innerHTML =
+        '<tr><th class="center" style="width:32px;">ID</th><th>Temuan (Kondisi vs Persyaratan)</th><th>Tindakan Perbaikan</th><th style="width:110px;">PIC</th><th style="width:70px;">Tenggat</th></tr>' +
+        `<tr><td class="center">-</td><td>${esc(v.temuan)}</td><td>${esc(v.tindakan)}</td><td>Dosen Pengampu</td><td>Selesai</td></tr>`;
+
+      // Section 6: Pengesahan
+      document.getElementById('pvTablePengesahan').innerHTML =
+        '<tr><th>Peran</th><th>Nama</th><th class="center" style="width:110px;">Tanda Tangan</th><th style="width:105px;">Tanggal</th></tr>' +
+        `<tr><td>Penyusun soal (dosen pengampu)</td><td>${esc(v.dosen)}</td><td class="center"></td><td>${esc(v.tglVerif)}</td></tr>` +
+        `<tr><td>Verifikator</td><td>${esc(v.verif)}</td><td class="center"><img src="assets/ttd_dwi_wahyu.png" class="a4-sig-img" onerror="this.style.display='none'"></td><td>${esc(v.tglVerif)}</td></tr>` +
+        `<tr><td>Ketua Program Studi</td><td>Mario Fahmi Syahrial, M.Pd.</td><td class="center"><img src="assets/ttd_mario_fahmi.png" class="a4-sig-img" onerror="this.style.display='none'"></td><td>${esc(v.tglVerif)}</td></tr>` +
+        `<tr><td>Gugus Jaminan Mutu (GJM)</td><td>${esc(v.verif)}</td><td class="center"><img src="assets/ttd_dwi_wahyu.png" class="a4-sig-img" onerror="this.style.display='none'"></td><td>${esc(v.tglVerif)}</td></tr>`;
+    }
+
+    async function exportEditedDocx() {
+      if (typeof JSZip === 'undefined' || !currentItem) {
+        showToast('JSZip sedang dimuat, coba klik lagi...');
+        return;
+      }
+      const btn = document.getElementById('btnExportDocx');
+      const origTxt = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Memproses Word (.docx)...';
+
+      try {
+        const resp = await fetch(encodeURI(currentItem.docx_url));
+        const buf = await resp.arrayBuffer();
+        const zip = await JSZip.loadAsync(buf);
+        let xml = await zip.file('word/document.xml').async('string');
+
+        const pairs = [
+          [currentItem.name, document.getElementById('fMK').value.trim()],
+          [currentItem.kode_sks, document.getElementById('fKodeSks').value.trim()],
+          [currentItem.sem_ta, document.getElementById('fSemTa').value.trim()],
+          [currentItem.prodi, document.getElementById('fProdi').value.trim()],
+          [currentItem.dosen, document.getElementById('fDosen').value.trim()],
+          [currentItem.kelas, document.getElementById('fKelas').value.trim()],
+          [currentItem.bentuk_uas, document.getElementById('fBentuk').value.trim()],
+          [currentItem.jumlah_durasi, document.getElementById('fDurasi').value.trim()],
+          [currentItem.tgl_uas, document.getElementById('fTglUas').value.trim()],
+          [currentItem.verifikator, document.getElementById('fVerif').value.trim()],
+          [currentItem.tgl_verifikasi, document.getElementById('fTglVerif').value.trim()],
+          [currentItem.no_dokumen, document.getElementById('fNoDok').value.trim()]
+        ];
+        for (const [oldV, newV] of pairs) {
+          if (oldV && newV && oldV !== newV && oldV.length >= 3) {
+            xml = xml.split(xmlEsc(oldV)).join(xmlEsc(newV));
+          }
+        }
+        zip.file('word/document.xml', xml);
+        const blob = await zip.generateAsync({
+          type: 'blob',
+          mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        });
+        const safe = document.getElementById('fMK').value.trim().replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 45);
+        const fname = `Verifikasi_Soal_UAS_${safe}_OBE_2026.docx`;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Berhasil mengunduh ${fname}!`);
+      } catch (e) {
+        showToast('Gagal mengekspor .docx: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origTxt;
+      }
+    }
+
+    function copyMarkdown() {
+      const mk = document.getElementById('fMK').value.trim();
+      const md = `# FORMULIR VERIFIKASI SOAL UAS — ${mk.toUpperCase()}
+- **Kode / SKS:** ${document.getElementById('fKodeSks').value}
+- **Dosen Pengampu:** ${document.getElementById('fDosen').value}
+- **Verifikator:** ${document.getElementById('fVerif').value}
+- **Keputusan:** ${document.getElementById('fKeputusan').value}
+
+**Karya: Mario Fahmi Syahrial**`;
+      navigator.clipboard.writeText(md).then(() => showToast('Markdown Verifikasi UAS berhasil disalin!'));
+    }
+
+    function editFromCard(id) {
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('moduleSelector').value = item.id;
+      loadIntoEditor(item);
+      document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
+      showToast(`"${item.name}" dimuat ke Live Editor!`);
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = allItems.filter(m => {
+        const matchSem = activeSem === 'all' || String(m.sem) === String(activeSem);
+        const hay = `${m.name} ${m.kode_sks} ${m.dosen}`.toLowerCase();
+        return matchSem && (!q || hay.includes(q));
+      });
+      const grid = document.getElementById('catalogGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted);">Tidak ada mata kuliah yang cocok.</p>';
+        return;
+      }
+      grid.innerHTML = filtered.map(m => `
+        <article class="modul-card">
+          <div>
+            <div class="modul-top">
+              <span class="badge-sem">Semester ${m.sem}</span>
+              <span class="badge-ok">✓ ${esc(m.keputusan)}</span>
+            </div>
+            <h3 class="modul-title">${esc(m.name)}</h3>
+            <div class="modul-dosen">${esc(m.kode_sks)} • ${esc(m.dosen)}</div>
+          </div>
+          <div class="modul-actions">
+            <button type="button" class="btn-sm btn-edit" onclick="editFromCard('${m.id}')">✏️ Edit di Web</button>
+            <a class="btn-sm btn-download" href="${encodeURI(m.docx_url)}" download>⬇️ .docx</a>
+          </div>
+        </article>`).join('');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    }
+
+    document.getElementById('semTabs').addEventListener('click', e => {
+      if (!e.target.classList.contains('sem-tab')) return;
+      document.querySelectorAll('.sem-tab').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      activeSem = e.target.dataset.sem;
+      renderCatalog();
+    });
+    document.getElementById('searchInput').addEventListener('input', renderCatalog);
+
+    init();
+  </script>
+</body>
+</html>
